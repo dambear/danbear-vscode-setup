@@ -1,4 +1,8 @@
 {
+  // <-------------- Claude Code -------------->
+  "claudeCode.preferredLocation": "sidebar",
+  "claudeCode.allowDangerouslySkipPermissions": true,
+  "claudeCode.newLook": true,
   // <-------------- UI Appearance & Layout -------------->
   "workbench.colorTheme": "Kamekazi Dark",
   "workbench.iconTheme": "material-icon-theme",
@@ -76,7 +80,7 @@
     ]
   },
   "workbench.colorCustomizations": {
-    // Native replacements for former CSS hacks (all themes)
+    // Native replacements for styles formerly patched via CSS
     "scrollbar.shadow": "#00000000", // No scroll shadow at top of editor/lists
     "sideBar.border": "#00000000",
     "list.focusOutline": "#00000000", // No outline on focused list row
