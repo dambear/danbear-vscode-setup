@@ -1,7 +1,7 @@
 # 🧰 VSCode Setup
 
 A personal Visual Studio Code configuration: one shared base for the editor, plus
-per-stack presets (currently Java and React).
+per-stack presets (currently Java, React, and Svelte).
 
 ---
 
@@ -12,7 +12,7 @@ per-stack presets (currently Java and React).
 | `.vscode/settings.json` | Base editor settings — theme, layout, fonts, autosave, UI overrides |
 | `.vscode/keybindings.json` | Custom keyboard shortcuts |
 | `.vscode/extensions.json` | Extension suggestions while this folder is open |
-| `presets/<stack>/` | Project-level overrides, one folder per stack — currently `java/` and `react/` |
+| `presets/<stack>/` | Project-level overrides, one folder per stack — currently `java/`, `react/`, and `svelte/` |
 | `presets/README.md` | Layer precedence, preset usage, and profile guidance |
 | `.github/pull_request_template.md` | PR template for this repository |
 
@@ -90,6 +90,7 @@ Copy a preset's `.vscode/` folder into the matching project root — for example
 |---|---|---|
 | Java | `presets/java/.vscode/` | the Java project root |
 | React | `presets/react/.vscode/` | the React project root |
+| Svelte | `presets/svelte/.vscode/` + `presets/svelte/biome.json` | the Svelte project root |
 
 Add more stacks by following the steps in [`presets/README.md`](presets/README.md).
 

@@ -8,7 +8,8 @@ import it as a VS Code profile.
 ## ⚡ Quick apply
 
 1. Copy `<stack>/.vscode/` into the matching project root.
-2. Reopen the project.
+2. For Svelte, also copy `svelte/biome.json` to the project root.
+3. Reopen the project.
 
 If the project already has a `.vscode/settings.json`, merge the keys instead of replacing
 the file. The preset overrides your base config for that project only.
@@ -24,8 +25,44 @@ save actions apply.
 |---|---|---|
 | Java | `java/.vscode/` | Tab size 4, Red Hat formatter, null-analysis defaults |
 | React | `react/.vscode/` | Tab size 2, Biome formatting and fixes on save |
+| Svelte | `svelte/.vscode/` + `svelte/biome.json` | Tab size 2, Biome formatting/fixes, Svelte TS plugin |
 
 The React preset expects a `biome.json` or `biome.jsonc` at the project root.
+
+### Svelte preset notes
+
+The Svelte preset ships a ready-to-copy `biome.json`. Biome's Svelte support is
+experimental and requires `html.experimentalFullSupportEnabled`; linting falls back to
+partial parsing without it. The config uses `vcs.useIgnoreFile`, so the project root
+needs a `.gitignore` (every Svelte scaffold includes one). Merge the keys if the project
+already has a `biome.json`. The Svelte extension's bundled formatter stays available as
+a fallback if Biome cannot parse newer syntax.
+
+Extensions recommended by the preset:
+
+| Extension | Role |
+|---|---|
+| `svelte.svelte-vscode` | Svelte language server, syntax, diagnostics, TS intellisense |
+| `biomejs.biome` | Formatter, linter, import organization |
+| `bradlc.vscode-tailwindcss` | Tailwind class IntelliSense — remove if the project doesn't use Tailwind |
+
+Tailwind CSS IntelliSense supports `.svelte` files natively (its grammars inject into
+`source.svelte`), so no `tailwindCSS.includeLanguages` mapping is needed.
+
+Install Biome as a project dependency (`npm i -D @biomejs/biome`) and type-check with
+`npx svelte-check`. Biome covers the files Prettier and ESLint would otherwise handle,
+so do not run all three. Add these only when the project uses the feature:
+
+| Feature | Extension |
+|---|---|
+| Vitest | `vitest.explorer` |
+| Playwright | `ms-playwright.playwright` |
+| Paraglide i18n | `inlang.vs-code-extension` |
+
+For Tailwind or PostCSS directives, also set
+`"svelte.plugin.css.diagnostics.enable": false` to silence CSS false positives.
+
+The preset marks the deprecated `JamesBirtles.svelte-vscode` as unwanted.
 
 Add another stack with the steps at the end of this file.
 
@@ -55,10 +92,15 @@ presets/
 │   └── .vscode/
 │       ├── settings.json           # Java-only overrides
 │       └── extensions.json         # Java extension suggestions
-└── react/
+├── react/
+│   └── .vscode/
+│       ├── settings.json           # React/TypeScript overrides
+│       └── extensions.json         # React extension suggestions
+└── svelte/
+    ├── biome.json                  # Project-root Biome config (Svelte support)
     └── .vscode/
-        ├── settings.json           # React/TypeScript overrides
-        └── extensions.json         # React extension suggestions
+        ├── settings.json           # Svelte/TypeScript overrides
+        └── extensions.json         # Svelte extension suggestions
 ```
 
 Each subfolder is one stack; duplicate the pattern for a new stack. Each `.vscode/`
@@ -75,7 +117,8 @@ is why every preset carries its own copy.
 1. Create `presets/<stack>/.vscode/`.
 2. Include the stack's language behavior (`editor.tabSize`, formatter) and tool
    settings; leave theme, UI, fonts, autosave, format-on-save, and keybindings to the
-   root config.
+   root config. If the stack needs a root-level tool config, ship it beside `.vscode/`
+   (see Svelte's `biome.json`) and document the extra copy step.
 3. Add stack-specific extension IDs to `extensions.json`.
 4. Add the folder to the layout above and to the Current presets table.
 
