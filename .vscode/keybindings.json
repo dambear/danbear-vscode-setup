@@ -10,7 +10,7 @@
   // Ctrl+J         → Toggle Bottom Panel (Terminal, Output, Problems)
   // Ctrl+K Ctrl+W  → Close all open editors
   {
-  "key": "ctrl+f1",
-  "command": "workbench.action.toggleActivityBarVisibility"
+    "key": "ctrl+f1",
+    "command": "workbench.action.toggleActivityBarVisibility"
   }
 ]
