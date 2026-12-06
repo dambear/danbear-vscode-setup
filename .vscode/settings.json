@@ -1,64 +1,74 @@
 {
+  // <-------------- Claude Code -------------->
+  "claudeCode.preferredLocation": "sidebar",
+  "claudeCode.allowDangerouslySkipPermissions": true,
+  "claudeCode.newLook": true,
   // <-------------- UI Appearance & Layout -------------->
-  "workbench.colorTheme": "Kamekazi Dark", // Color theme
-  "workbench.iconTheme": "material-icon-theme", // File icons
-  "workbench.productIconTheme": "icons-kamekazi-dark", // Product icon (correct id)
-  "material-icon-theme.hidesExplorerArrows": true, // Hide folder arrows
-  "workbench.activityBar.location": "default", // Hide activity bar
-  "workbench.sideBar.location": "right", // Sidebar on right
-  "workbench.statusBar.visible": true, // Hide status bar
-  "workbench.startupEditor": "none", // No startup editor
-  "workbench.tips.enabled": false, // Disable tips
-  "window.zoomLevel": 1, // UI zoom level
-  // <-------------- Explorer Settings -------------->
-  "explorer.compactFolders": false, // No compact folders
-  "explorer.confirmDragAndDrop": true, // Confirm drag & drop
-  "explorer.confirmDelete": true, // Confirm delete
-  "explorer.decorations.badges": true, // Show explorer badges
-  "git.decorations.enabled": true, // Show Git decorations
-  // <-------------- Editor Behavior -------------->
-  "workbench.editor.showTabs": "multiple", // Show multiple tabs
-  "editor.minimap.enabled": false, // Disable minimap
-  "breadcrumbs.enabled": true, // Disable breadcrumbs
-  "editor.stickyScroll.enabled": false, // Disable sticky headers
-  "editor.cursorBlinking": "blink", // Blinking cursor
-  "editor.cursorStyle": "line", // Cursor as vertical line
-  "editor.lineNumbers": "on", // Show line numbers
-  "editor.tabSize": 2, // Tab size
-  "editor.detectIndentation": false, // Do not auto-detect indent
-  "editor.showFoldingControls": "always", // Always show folding arrows
-  "editor.guides.indentation": true, // Show indent guides
-  "editor.renderWhitespace": "none", // Don't show whitespace
-  "editor.renderLineHighlight": "all", // Highlight current line
-  "editor.occurrencesHighlight": "singleFile", // Highlight matches in file
-  "editor.selectionHighlight": true, // Highlight selections
-  "editor.scrollbar.horizontal": "auto", // Horizontal scrollbar
-  "editor.scrollbar.vertical": "auto", // Vertical scrollbar
-  "editor.scrollbar.horizontalScrollbarSize": 8, // Horizontal scrollbar size
-  "editor.scrollbar.verticalScrollbarSize": 8, // Vertical scrollbar size
-  "editor.overviewRulerBorder": false, // No border on ruler
-  "editor.hideCursorInOverviewRuler": true, // Hide cursor in overview
-  // <-------------- Editor Functionality -------------->
-  "editor.quickSuggestions": {
-    "other": "on"
+  "workbench.colorTheme": "Kamekazi Dark",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.productIconTheme": "icons-kamekazi-dark",
+  "material-icon-theme.hidesExplorerArrows": true,
+  "workbench.sideBar.location": "right",
+  "workbench.startupEditor": "none",
+  "workbench.tips.enabled": false,
+  "workbench.editor.editorActionsLocation": "hidden", // Hide editor title actions (split, more...)
+  "workbench.editor.limit.enabled": true, // Auto-close oldest tabs
+  "workbench.editor.limit.value": 10,
+  "workbench.editor.limit.excludeDirty": true, // Never auto-close unsaved tabs
+  "window.zoomLevel": 1,
+  "workbench.list.smoothScrolling": true,
+  "telemetry.telemetryLevel": "off",
+  // <-------------- Explorer & Search -------------->
+  "explorer.compactFolders": false,
+  "search.exclude": {
+    "**/dist": true,
+    "**/build": true,
+    "**/.next": true,
+    "**/coverage": true,
+    "**/package-lock.json": true,
+    "**/pnpm-lock.yaml": true,
+    "**/yarn.lock": true,
+    "**/.claude/settings.local.json": true
   },
-  "editor.formatOnSave": true, // Automatically format on save
-  "editor.suggestOnTriggerCharacters": true, // Show suggestions when typing
-  "editor.tabCompletion": "on", // Enable tab completion
-  "editor.snippetSuggestions": "top", // Snippets appear at top
-  "emmet.triggerExpansionOnTab": true, // Emmet on tab
-  "editor.codeLens": false, // Disable CodeLens
-  "editor.links": true, // Enable clickable links
-  "editor.matchBrackets": "always", // Always highlight matching brackets
-  "editor.parameterHints.enabled": true, // Show parameter hints
-  "editor.lightbulb.enabled": "on", // Show quick fix bulb
-  "editor.hover.enabled": "on", // Show hover tooltips
-  // <-------------- Editor Fonts & Styling -------------->
-  "editor.fontFamily": "JetBrains Mono", // Editor font
-  "editor.fontSize": 14, // Font size
-  "editor.fontLigatures": false, // Disable ligatures
-  "editor.lineHeight": 2.5, // Line height
-  // <-------------- Token & Theme Customization -------------->
+  // <-------------- Editor Look -------------->
+  "editor.fontFamily": "JetBrains Mono",
+  "editor.fontSize": 14,
+  "editor.lineHeight": 2.5, // Multiplier of font size
+  "editor.minimap.enabled": false,
+  "editor.stickyScroll.enabled": false,
+  "editor.showFoldingControls": "always",
+  "editor.renderWhitespace": "none",
+  "editor.renderLineHighlight": "all",
+  "editor.scrollbar.horizontalScrollbarSize": 8,
+  "editor.scrollbar.verticalScrollbarSize": 8,
+  "editor.overviewRulerBorder": false,
+  "editor.hideCursorInOverviewRuler": true,
+  "editor.smoothScrolling": true,
+  "editor.cursorSmoothCaretAnimation": "on",
+  "editor.cursorBlinking": "smooth",
+  "editor.guides.bracketPairs": "active",
+  // <-------------- Editor Behavior -------------->
+  "editor.tabSize": 2,
+  "editor.detectIndentation": false,
+  "editor.formatOnSave": true,
+  "editor.tabCompletion": "on",
+  "editor.snippetSuggestions": "top",
+  "editor.codeLens": false,
+  "editor.lightbulb.enabled": "on",
+  "editor.linkedEditing": true, // Rename paired HTML/JSX tags together
+  "emmet.triggerExpansionOnTab": true,
+  // <-------------- Files -------------->
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 300,
+  // <-------------- Git -------------->
+  "git.autofetch": true,
+  "git.pruneOnFetch": true,
+  // <-------------- Terminal -------------->
+  "terminal.integrated.fontFamily": "JetBrains Mono",
+  "terminal.integrated.smoothScrolling": true,
+  // <-------------- Theme Customization -------------->
   "editor.tokenColorCustomizations": {
     "textMateRules": [
       {
@@ -70,56 +80,28 @@
     ]
   },
   "workbench.colorCustomizations": {
-    "editorCursor.background": "#000000",
-    "[GitHub Purple]": {
-      "editorSuggestWidget.selectedBackground": "#3F2B5D",
-      "editorSuggestWidget.selectedForeground": "#FFFFFF",
-      "sideBar.background": "#1B1026",
-      "sideBar.foreground": "#E6E1FF"
-    },
-    "[Kamekazi Dark]": {
-      "editorSuggestWidget.selectedBackground": "#2B2432",
-      "editorSuggestWidget.selectedForeground": "#FFFFFF",
-      "sideBar.background": "#111014",
-      "sideBar.foreground": "#DAD6E6"
-    }
+    // Native replacements for styles formerly patched via CSS
+    "scrollbar.shadow": "#00000000", // No scroll shadow at top of editor/lists
+    "sideBar.border": "#00000000",
+    "list.focusOutline": "#00000000", // No outline on focused list row
+    "editorGroupHeader.border": "#00000000", // No line under tabs/title
+    "editorGroupHeader.tabsBorder": "#00000000"
   },
-  // <-------------- File Handling & Auto Save -------------->
-  "files.trimTrailingWhitespace": true, // Remove trailing spaces
-  "files.insertFinalNewline": true, // Add newline at EOF
-  "files.autoSave": "afterDelay", // Auto-save after delay
-  "files.autoSaveDelay": 300, // Auto-save delay in ms
-  // <-------------- Version Control -------------->
-  "scm.diffDecorations": "all", // Show all Git diff markers
-  // <-------------- Custom UI Styling (extension required) -------------->
-  "custom-ui-style.electron": {
-    "titleBarStyle": "hiddenInset",
-    "trafficLightPosition": {
-      "x": 20,
-      "y": 16
-    }
-  },
+  // <-------------- Custom UI Style (subframe7536.custom-ui-style) -------------->
+  // Only things with no native setting live here.
+  "custom-ui-style.font.sansSerif": "JetBrains Mono",
   "custom-ui-style.stylesheet": {
     ".notification-toast": "box-shadow: none !important",
-    ".quick-input-widget.show-file-icons": "box-shadow: none !important",
-    ".quick-input-widget": "top: 25vh !important",
+    ".quick-input-widget": "top: 25vh !important; box-shadow: none !important",
     ".quick-input-list .scrollbar": "display: none",
     ".monaco-action-bar.quick-input-inline-action-bar": "display: none",
     ".editor-widget.find-widget": "box-shadow: none; border-radius: 4px",
-    ".quick-input-titlebar": "background: #100B15 !important",
-    ".monaco-workbench .part.editor > .content .editor-group-container > .title.title-border-bottom:after": "display: none",
-    ".monaco-scrollable-element > .shadow.top": "display: none",
-    ".sidebar .title-label": "padding: 0 !important",
-    ".sidebar": "border: none !important",
     ".monaco-workbench .monaco-list:not(.element-focused):focus:before": "outline: none !important",
-    ".monaco-list-row.focused": "outline: none !important",
-    ".monaco-editor .scroll-decoration": "display: none",
-    ".title-actions": "display: none !important",
+    ".sidebar .title-label": "padding: 0 !important",
     ".title.show-file-icons .label-container .monaco-icon-label.file-icon": "justify-content: center; padding: 0 !important",
     ".title .monaco-icon-label:after": "margin-right: 0",
     ".monaco-workbench .part.editor > .content .editor-group-container > .title > .label-container > .title-label": "padding-left: 60px",
     ".title .monaco-icon-label.file-icon": "margin: 0 60px",
     ".monaco-editor .cursors-layer .cursor": "background-image: linear-gradient(135deg, #ffaffc 10%, #DA70D6 100%)"
-  },
-  "custom-ui-style.font.sansSerif": "JetBrains Mono", // Font override for custom UI
+  }
 }
