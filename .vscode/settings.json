@@ -65,6 +65,14 @@
   // <-------------- Git -------------->
   "git.autofetch": true,
   "git.pruneOnFetch": true,
+  // <-------------- Git Config User Profiles -------------->
+  // Per-repo Git identity. Profiles and repo selections stay in USER settings —
+  // never add `gitConfigUser.profiles` here, this file is public.
+  "gitConfigUser.statusBarVisibility": "git-repos-only", // Hide in non-Git folders
+  "gitConfigUser.statusBarFormat": "compact", // Profile only; branch already names the repo
+  "gitConfigUser.statusBarAlignment": "left", // Sits beside the Git branch indicator
+  "gitConfigUser.selectMatchedProfileAutomatically": true, // Adopt an existing repo identity
+  "gitConfigUser.useUIToEdit": true, // Form UI instead of step-by-step prompts
   // <-------------- Terminal -------------->
   "terminal.integrated.fontFamily": "JetBrains Mono",
   "terminal.integrated.smoothScrolling": true,

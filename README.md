@@ -110,8 +110,16 @@ override the base; presets carry only stack behavior and tool settings.
 | JetBrains Mono | `NarasimaPandiyan.jetbrainsmono` | Editor and terminal font |
 | GitHub Theme | `GitHub.github-vscode-theme` | Optional light/dark alternative |
 | Claude Code | `anthropic.claude-code` | In-editor Claude Code integration |
+| Git Config User Profiles | `onlyutkarsh.git-config-user-profiles` | Per-repo Git identity (name, email, signing) |
 
 Accept the suggestions when you open this folder, or install the extensions manually.
+
+**Git identity profiles:** these are Git identities, not VS Code Profiles. Define them
+with **Git Config User Profiles: Create Profile**; the extension writes the chosen
+identity to the repo's **local** Git config. Profiles and per-repo selections live in your
+user settings, so never commit `gitConfigUser.profiles` — this repository's `settings.json`
+is public. The base config hides the status bar item outside Git repos, shows only the
+profile name, and places it next to the branch indicator.
 
 <img width="1440" height="900" alt="Recommended Extensions" src="https://github.com/user-attachments/assets/e2cea387-27bc-4607-a77c-06063745f9bb" />
 
@@ -132,6 +140,7 @@ Accept the suggestions when you open this folder, or install the extensions manu
 | CSS tweaks are missing | Install and enable `subframe7536.custom-ui-style`; re-check after VS Code updates. |
 | Project overrides are ignored | Move `.vscode/` to the root of the folder you open. |
 | `Ctrl+F1` does nothing | Check **Keyboard Shortcuts** (`Ctrl+K Ctrl+S`) for a conflicting extension. |
+| Git profiles vanish after re-applying the base | Step 2 overwrites user settings; restore `gitConfigUser.profiles` from your backup or recreate the profiles. |
 
 ---
 
