@@ -23,7 +23,8 @@
     "**/coverage": true,
     "**/package-lock.json": true,
     "**/pnpm-lock.yaml": true,
-    "**/yarn.lock": true
+    "**/yarn.lock": true,
+    "**/.claude/settings.local.json": true
   },
   // <-------------- Editor Look -------------->
   "editor.fontFamily": "JetBrains Mono",

@@ -1,0 +1,9 @@
+{
+  // Project-only overrides — layered on top of your user settings.
+  "[java]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.defaultFormatter": "redhat.java"
+  },
+  "java.compile.nullAnalysis.mode": "automatic"
+}
